@@ -81,7 +81,7 @@
       "media": [
         {
           "type": "url",
-          "url": "https://raw.githubusercontent.com/ateeducacion/omeka-s-playground/main/assets/samples/garden-of-earthly-delights.png",
+          "url": "https://raw.githubusercontent.com/ateeducacion/omeka-s-playground/main/assets/blueprints/samples/garden-of-earthly-delights.png",
           "title": "The Garden of Earthly Delights"
         }
       ]
@@ -97,7 +97,7 @@
       "media": [
         {
           "type": "url",
-          "url": "https://raw.githubusercontent.com/ateeducacion/omeka-s-playground/main/assets/samples/thomas-carlyle-oil-painting-1868.jpg",
+          "url": "https://raw.githubusercontent.com/ateeducacion/omeka-s-playground/main/assets/blueprints/samples/thomas-carlyle-oil-painting-1868.jpg",
           "title": "Thomas Carlyle Oil Painting 1868"
         }
       ]
@@ -113,7 +113,7 @@
       "media": [
         {
           "type": "url",
-          "url": "https://raw.githubusercontent.com/ateeducacion/omeka-s-playground/main/assets/samples/beethoven-public-domain.ogg",
+          "url": "https://raw.githubusercontent.com/ateeducacion/omeka-s-playground/main/assets/blueprints/samples/beethoven-public-domain.ogg",
           "title": "Public domain Beethoven recording"
         }
       ]
