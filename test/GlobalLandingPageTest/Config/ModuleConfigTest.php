@@ -3,6 +3,8 @@
 namespace GlobalLandingPageTest\Config;
 
 use GlobalLandingPage\Controller\LandingController;
+use GlobalLandingPageTest\Support\CliHarness;
+use OSC\Extension\Command;
 use PHPUnit\Framework\TestCase;
 
 class ModuleConfigTest extends TestCase
@@ -71,5 +73,23 @@ class ModuleConfigTest extends TestCase
             ],
             $this->config['translator']['translation_file_patterns']
         );
+    }
+
+    /**
+     * @requires PHP 8.1
+     */
+    public function testCliCommandsAreDeclared(): void
+    {
+        $cli = $this->config['omeka_s_cli'];
+        $this->assertSame('^0.1', $cli['api']);
+
+        $names = [];
+        foreach ($cli['commands'] as $class) {
+            $this->assertTrue(is_subclass_of($class, Command::class), $class);
+            $harness = new CliHarness();
+            (new $class())->configure($harness);
+            $names[] = $harness->definition['name'];
+        }
+        $this->assertSame(['global-landing:config-export', 'global-landing:config-import'], $names);
     }
 }
