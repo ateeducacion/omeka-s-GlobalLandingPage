@@ -6,40 +6,11 @@ namespace GlobalLandingPageTest\Settings;
 use GlobalLandingPage\Module;
 use GlobalLandingPage\Settings\ConfigSettings;
 use GlobalLandingPageTest\Support\Fixtures;
-use Omeka\Api\Manager;
 use PHPUnit\Framework\TestCase;
 
 class ConfigSettingsTest extends TestCase
 {
     use Fixtures;
-
-    /** A Manager double that knows one site, "seven" (#7), with one page, "about". */
-    public function api(): Manager
-    {
-        $api = $this->methods(['search', 'read'], Manager::class);
-        $site = $this->record(['id' => 7, 'title' => 'Site seven', 'slug' => 'seven']);
-        $page = $this->record(['slug' => 'about', 'title' => 'About']);
-        $api->method('search')->willReturnCallback(function ($resource, $query) use ($site, $page) {
-            if ($resource === 'site_pages') {
-                return $this->response([$page]);
-            }
-            $known = !isset($query['slug']) || $query['slug'] === 'seven';
-            return $this->response($known ? [$site] : []);
-        });
-        $api->method('read')->willReturnCallback(function () use ($site) {
-            return $this->response($site);
-        });
-        return $api;
-    }
-
-    public function purifier()
-    {
-        $purifier = $this->methods(['purify']);
-        $purifier->method('purify')->willReturnCallback(function ($html) {
-            return strip_tags($html, '<p>');
-        });
-        return $purifier;
-    }
 
     private static function document(array $settings): array
     {
@@ -82,7 +53,7 @@ class ConfigSettingsTest extends TestCase
             Module::SETTING_LOGOS => [2, 3, 2],
             Module::SETTING_SHOW_TOP_BAR => false,
             Module::SETTING_TOP_BAR_LOGO => 4,
-        ]), $settings, $this->api(), $this->purifier());
+        ]), $settings, $this->siteApi(), $this->purifier());
 
         $expected = [
             Module::SETTING_USE_CUSTOM => true,
@@ -110,7 +81,7 @@ class ConfigSettingsTest extends TestCase
             Module::SETTING_LOGOS => [5],
         ]);
         $document = self::document([Module::SETTING_ACCENT_COLOR => '#123456']);
-        ConfigSettings::import($document, $settings, $this->api(), $this->purifier());
+        ConfigSettings::import($document, $settings, $this->siteApi(), $this->purifier());
 
         $this->assertTrue($settings->get(Module::SETTING_USE_CUSTOM));
         $this->assertSame('seven', $settings->get(Module::SETTING_BASE_SITE));
@@ -127,7 +98,7 @@ class ConfigSettingsTest extends TestCase
             Module::SETTING_LOGOS => [1, 2], Module::SETTING_TOP_BAR_LOGO => 2]);
         $document = json_decode(json_encode(ConfigSettings::export($source)), true);
         $target = $this->settings();
-        ConfigSettings::import($document, $target, $this->api(), $this->purifier());
+        ConfigSettings::import($document, $target, $this->siteApi(), $this->purifier());
         $this->assertSame(ConfigSettings::export($source), ConfigSettings::export($target));
     }
 
@@ -136,7 +107,7 @@ class ConfigSettingsTest extends TestCase
     {
         $settings = $this->settings(['other' => 'kept']);
         try {
-            ConfigSettings::import($document, $settings, $this->api(), $this->purifier());
+            ConfigSettings::import($document, $settings, $this->siteApi(), $this->purifier());
             $this->fail('The document was accepted.');
         } catch (\InvalidArgumentException $e) {
             $this->assertStringContainsString($message, $e->getMessage());
@@ -181,7 +152,7 @@ class ConfigSettingsTest extends TestCase
         \Laminas\Form\Form::$valid = false;
         $settings = $this->settings();
         try {
-            ConfigSettings::import(self::document([]), $settings, $this->api(), $this->purifier());
+            ConfigSettings::import(self::document([]), $settings, $this->siteApi(), $this->purifier());
             $this->fail('The document was accepted.');
         } catch (\InvalidArgumentException $e) {
             $this->assertStringContainsString('rejected', $e->getMessage());

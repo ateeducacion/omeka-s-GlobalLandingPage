@@ -45,4 +45,32 @@ trait Fixtures
         $settings->values = $values;
         return $settings;
     }
+
+    /** A Manager double that knows one site, "seven" (#7), with one page, "about". */
+    private function siteApi()
+    {
+        $api = $this->methods(['search', 'read'], \Omeka\Api\Manager::class);
+        $site = $this->record(['id' => 7, 'title' => 'Site seven', 'slug' => 'seven']);
+        $page = $this->record(['slug' => 'about', 'title' => 'About']);
+        $api->method('search')->willReturnCallback(function ($resource, $query) use ($site, $page) {
+            if ($resource === 'site_pages') {
+                return $this->response([$page]);
+            }
+            $known = !isset($query['slug']) || $query['slug'] === 'seven';
+            return $this->response($known ? [$site] : []);
+        });
+        $api->method('read')->willReturnCallback(function () use ($site) {
+            return $this->response($site);
+        });
+        return $api;
+    }
+
+    private function purifier()
+    {
+        $purifier = $this->methods(['purify']);
+        $purifier->method('purify')->willReturnCallback(function ($html) {
+            return strip_tags($html, '<p>');
+        });
+        return $purifier;
+    }
 }
