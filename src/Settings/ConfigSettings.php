@@ -169,6 +169,14 @@ final class ConfigSettings
             'globallandingpage_logo_3' => $logos[2] ?? '',
         ] + $values;
         unset($formData[Module::SETTING_LOGOS]);
+        // Submit strings, as a browser does: checkboxes as '1'/'0', IDs as digits.
+        array_walk_recursive($formData, function (&$value): void {
+            if (is_bool($value)) {
+                $value = $value ? '1' : '0';
+            } elseif (is_int($value)) {
+                $value = (string) $value;
+            }
+        });
 
         $result = self::fromFormData(self::form($settings, $apiManager), $formData, $apiManager, $purifier);
         if ($result === null) {
