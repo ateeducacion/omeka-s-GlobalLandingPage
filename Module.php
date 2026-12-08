@@ -47,6 +47,20 @@ class Module extends AbstractModule
         return include __DIR__ . '/config/module.config.php';
     }
 
+    /**
+     * Omeka S does not autoload an inactive module's src/, and install() needs ConfigSettings.
+     */
+    public function getAutoloaderConfig()
+    {
+        return [
+            'Laminas\Loader\StandardAutoloader' => [
+                'namespaces' => [
+                    __NAMESPACE__ => __DIR__ . '/src',
+                ],
+            ],
+        ];
+    }
+
     public function install(ServiceLocatorInterface $serviceLocator)
     {
         /** @var Settings $settings */
