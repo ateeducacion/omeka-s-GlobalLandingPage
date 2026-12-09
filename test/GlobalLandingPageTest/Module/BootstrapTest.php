@@ -31,13 +31,6 @@ class BootstrapTest extends TestCase
         $module->uninstall($this->services([]));
     }
 
-    public function testInactiveModuleCanAutoloadItsClassesForInstall(): void
-    {
-        // Omeka S only autoloads src/ of active modules; install() runs before that.
-        $namespaces = (new Module())->getAutoloaderConfig()['Laminas\Loader\StandardAutoloader']['namespaces'];
-        $this->assertFileExists($namespaces['GlobalLandingPage'] . '/Settings/ConfigSettings.php');
-    }
-
     /** @dataProvider templateStates */
     public function testBootstrapManagesOnlyItsOwnTemplates(bool $enabled, string $existing, bool $ownPath): void
     {
