@@ -47,6 +47,47 @@ Open *Modules → GlobalLandingPage → Configure* to manage the landing page. T
 
 Logo previews refresh automatically when you save, giving a quick check on current branding assets.
 
+### omeka-s-cli commands
+
+With an [omeka-s-cli](https://github.com/GhentCDH/Omeka-S-Cli) release that supports extension commands,
+an active GlobalLandingPage module adds these commands to keep its settings as code (blueprints,
+deployments). The module declares them under `omeka_s_cli` in `config/module.config.php`; only
+omeka-s-cli loads them, and they need the PHP 8.1 that omeka-s-cli requires.
+
+| Command | What it does |
+|---|---|
+| `global-landing:config-export [-o file]` | Print the settings as a JSON document, or write it to a file |
+| `global-landing:config-import <file>` | Validate and save the settings of a document, or `-` for standard input |
+
+The document holds the eleven settings listed above, keyed by setting name (the three header logos
+as one `globallandingpage_logos` list of asset IDs), inside a `format`/`version` envelope:
+
+```json
+{
+    "format": "omeka-s-global-landing-page",
+    "version": 1,
+    "settings": {
+        "globallandingpage_use_custom": true,
+        "globallandingpage_base_site": "main",
+        "globallandingpage_primary_color": "#e77f11"
+    }
+}
+```
+
+The import normalises every value exactly as the configuration form does (the base site is a site
+slug, navigation labels come from the base site's pages, the footer HTML is purified). Settings left
+out keep their current value. Nothing is saved when the document has an unknown setting or an invalid
+value, such as a malformed colour or the slug of a site that does not exist; the command fails with
+the reason. Site and asset IDs are not portable between installations, so check them when you copy a
+document to another one.
+
+```bash
+omeka-s-cli global-landing:config-export > landing.json
+omeka-s-cli global-landing:config-import landing.json --base-path /var/www/other-omeka
+```
+
+`--skip-extensions` makes omeka-s-cli ignore these commands.
+
 ## Module Structure Highlights
 - `Module.php` – Boots the route listener, handles install/uninstall, and wires the configuration checkbox.
 - `src/Controller/LandingController.php` – Renders `view/omeka/index/index.phtml` with the custom layout.

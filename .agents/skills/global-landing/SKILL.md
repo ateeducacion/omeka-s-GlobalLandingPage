@@ -5,7 +5,9 @@ description: "Change global-home routing, landing-page configuration, navigation
 
 # Global landing page
 
-Inspect `Module.php`, `src/Controller/`, `src/View/Helper/`, `src/Form/`, and `view/`.
+Inspect `Module.php`, `src/Controller/`, `src/View/Helper/`, `src/Form/`, `src/Settings/`, and `view/`.
+Settings validation lives in `src/Settings/ConfigSettings.php`, shared by the configuration form and
+the omeka-s-cli commands in `src/Cli/` (PHP 8.1, loaded only by omeka-s-cli; keep the rest PHP 7.4).
 Trace the bootstrap route override to its controller before changing navigation.
 
 - `SETTING_USE_CUSTOM` is disabled by default. Preserve the core index when disabled and keep the
