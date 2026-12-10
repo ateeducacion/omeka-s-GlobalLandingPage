@@ -28,6 +28,10 @@ Use this module when you need:
 
 Requirements: Omeka S 4.x and PHP 8.2+.
 
+> Omeka S checks `omeka_version_constraint` when it discovers a module, but it does
+> not check the module's PHP requirement when installing from a ZIP. Upgrade PHP
+> before installing or activating this module.
+
 ## Configuration
 Open *Modules → GlobalLandingPage → Configure* to manage the landing page. The form includes:
 
