@@ -22,9 +22,15 @@ Use this module when you need:
 - Built for Omeka S 4.x following Laminas best practices.
 
 ## Installation
-1. Copy this directory into `modules/GlobalLandingPage` inside your Omeka S installation.
-2. From the Omeka S admin dashboard, open **Modules** and install **GlobalLandingPage**.
+1. Copy this directory into `modules/GlobalLandingPage` inside your Omeka S installation.
+2. From the Omeka S admin dashboard, open **Modules** and install **GlobalLandingPage**.
 3. The module installs with the override disabled so Omeka continues to use its default landing page until you opt in.
+
+Requirements: Omeka S 4.x and PHP 8.3+.
+
+> Omeka S checks `omeka_version_constraint` when it discovers a module, but it does
+> not check the module's PHP requirement when installing from a ZIP. Upgrade PHP
+> before installing or activating this module.
 
 ## Configuration
 Open *Modules → GlobalLandingPage → Configure* to manage the landing page. The form includes:

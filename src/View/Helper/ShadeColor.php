@@ -16,7 +16,10 @@ class ShadeColor extends AbstractHelper
     public function __invoke($color, $percent)
     {
         $num = base_convert(substr($color, 1), 16, 10);
-        $amt = round(2.55 * $percent);
+        // Use 255 * percent / 100 instead of 2.55 * percent: the latter is
+        // subject to binary floating-point error (2.55 * 50 = 127.4999...),
+        // which round() resolved differently before and after PHP 8.4.
+        $amt = (int) round(255 * $percent / 100);
         $r = ($num >> 16) + $amt;
         $b = ($num >> 8 & 0x00ff) + $amt;
         $g = ($num & 0x0000ff) + $amt;
