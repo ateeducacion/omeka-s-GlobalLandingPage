@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ff3bc8103cc61447a745655076ed57b0",
+    "content-hash": "f43be42525cff9f122c60c778ea82ca5",
     "packages": [],
     "packages-dev": [
         {
@@ -2126,7 +2126,7 @@
             "version": "dev-master",
             "source": {
                 "type": "git",
-                "url": "https://github.com/zerocrates/extract-tagged-strings.git",
+                "url": "git@github.com:zerocrates/extract-tagged-strings.git",
                 "reference": "e3a4408c63ec4a6f5b86499d382749af5535d5bf"
             },
             "dist": {
@@ -2148,10 +2148,6 @@
                 "MIT"
             ],
             "description": "Extract comment-tagged strings in gettext format",
-            "support": {
-                "source": "https://github.com/zerocrates/extract-tagged-strings/tree/master",
-                "issues": "https://github.com/zerocrates/extract-tagged-strings/issues"
-            },
             "time": "2025-01-28T15:37:03+00:00"
         }
     ],
@@ -2163,11 +2159,11 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.2"
+        "php": "^8.3"
     },
     "platform-dev": {},
     "platform-overrides": {
-        "php": "8.2"
+        "php": "8.3"
     },
     "plugin-api-version": "2.11.0"
 }

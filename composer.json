@@ -20,11 +20,11 @@
         "standalone override"
     ],
     "require": {
-        "php": "^8.2"
+        "php": "^8.3"
     },
     "config": {
         "platform": {
-            "php": "8.2"
+            "php": "8.3"
         },
         "allow-plugins": {
             "omeka/composer-addon-installer": true

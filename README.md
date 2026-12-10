@@ -26,7 +26,7 @@ Use this module when you need:
 2. From the Omeka S admin dashboard, open **Modules** and install **GlobalLandingPage**.
 3. The module installs with the override disabled so Omeka continues to use its default landing page until you opt in.
 
-Requirements: Omeka S 4.x and PHP 8.2+.
+Requirements: Omeka S 4.x and PHP 8.3+.
 
 > Omeka S checks `omeka_version_constraint` when it discovers a module, but it does
 > not check the module's PHP requirement when installing from a ZIP. Upgrade PHP
