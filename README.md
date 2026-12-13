@@ -98,19 +98,22 @@ omeka-s-cli global-landing:config-import landing.json --base-path /var/www/other
 ## Development Notes
 This repository includes optional helpers for Docker-based development, Composer tooling, and translation utilities inherited from the original template. Handy commands:
 
-- `make up` / `make down` – Start and stop the local Docker stack.
+- `make up` / `make down` – Start and stop the local Docker stack (`erseco/alpine-omeka-s:4.2`).
+- `make clean` – Stop the stack and remove its volumes, to start again from scratch.
 - `make test` – Run the PHPUnit suite in `test/`.
 - `make package VERSION=x.y.z` – Build a distributable ZIP while preserving the original version in `config/module.ini`.
 
-## Playground blueprint
-The repository-level [`blueprint.json`](blueprint.json) is prepared for [`omeka-s-playground`](https://github.com/ateeducacion/omeka-s-playground), and the local Docker stack applies the same file on every start:
+The Docker stack stores the data in a SQLite file in the `omekas_data` volume, so there is no database service. SQLite support is experimental and for development only.
 
-- It logs in with `admin@example.com` / `password`.
+## Playground blueprint
+The repository-level [`blueprint.json`](blueprint.json) is prepared for [`omeka-s-playground`](https://github.com/ateeducacion/omeka-s-playground), and the local Docker stack uses the same file: on the first start it installs Omeka S from its `install` block (title, locale, timezone, administrator), and on every start it applies the rest:
+
+- It logs in with `admin@example.com` / `password` (the administrator from `install.admin`).
 - It pre-creates extra users for permission testing:
   - `editor@example.com` / `1234`
   - `siteadmin@example.com` / `1234`
   - `reviewer@example.com` / `1234`
-- It seeds a demo site, two item sets, and several sample media resources reused from the playground sample assets.
+- It seeds a demo site, two item sets, and six sample items with one media file each: three reused from the playground sample assets and three Wikimedia Commons images. Existing items (matched by title) are not created again.
 
 Because the module intentionally installs with the landing-page override disabled, the playground blueprint leaves you on `/admin` so you can go straight to **Modules → GlobalLandingPage → Configure**, enable the custom landing page, and pick the seeded site/resources as needed.
 
